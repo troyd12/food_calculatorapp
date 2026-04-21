@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'ss02', 'cv11';
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  }
+  /* smoother numeric animations */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-eyebrow text-ink-muted;
+  }
+  .hairline {
+    @apply border-t border-ink-line;
+  }
+  .card {
+    @apply rounded-xl border border-ink-line bg-white shadow-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream-100 transition hover:bg-ink/90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-ink/40;
+  }
+  .input {
+    @apply w-full rounded-full border border-ink-line bg-white px-5 py-2.5 text-sm shadow-card outline-none transition placeholder:text-ink-faint focus:border-ink/40;
+  }
+}
+
+/* Subtle page grain — almost invisible, just adds warmth */
+.page-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
